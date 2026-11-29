@@ -1,0 +1,7 @@
+{
+  "name": "enrich-leads-csv-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Example GitHub workflow: enrich a lead list CSV of company names with websites and public company contact details via Apify.",
+  "license": "MIT"
+}
