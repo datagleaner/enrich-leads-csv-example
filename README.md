@@ -1,6 +1,6 @@
 # Enrich a lead list CSV: find company websites and contact emails from names
 
-A ready-to-copy GitHub workflow that takes a CSV of company names (for example a Google Sheet export) and adds the official website, a general company email, phones and social links, using the [Keencrest Company Enrichment](https://github.com/datagleaner/company-enrichment-action) action.
+A ready-to-copy GitHub workflow that takes a CSV of company names (for example a Google Sheet export) and adds the official website, a general company email, phones and social links, using the [KeenCrest Company Enrichment](https://github.com/datagleaner/company-enrichment-action) action.
 
 Keywords: enrich csv, lead list enrichment, find company website from name, google sheet csv email finder, company data, github actions.
 
@@ -18,7 +18,7 @@ The CSV needs a header row with a `company` column (see `leads.csv`). If your he
 1. Fork or copy this repo, then move `workflow/enrich.yml` to `.github/workflows/enrich.yml` (in the GitHub web editor: open the file, click the pencil, and change the path in the name box). It ships outside `.github/` so the workflow only runs once you choose to turn it on.
 2. Create a free account at [apify.com](https://apify.com), then copy your API token (Settings > API & Integrations).
 3. In your repo go to Settings > Secrets and variables > Actions and add a secret named `APIFY_TOKEN`.
-4. Open the Actions tab, pick "Enrich leads CSV" and press Run workflow. The result is committed as `enriched.csv` and attached to the run as an artifact.
+4. Open the Actions tab. In a fork, GitHub first asks you to enable workflows: press the green button. Then pick "Enrich leads CSV" and press Run workflow. The result is committed as `enriched.csv` and attached to the run as an artifact.
 
 The workflow is capped at 100 rows and US$1.00 per run (`max-rows`, `max-charge-usd`). Raise them only when you mean to.
 
@@ -26,10 +26,10 @@ The workflow is capped at 100 rows and US$1.00 per run (`max-rows`, `max-charge-
 
 The action is free and MIT licensed. Apify bills your own account per result, with each run capped by `max-charge-usd`:
 
-- Company Domain Finder: about $0.001 per company whose website is found; companies not found are free.
-- Website Contact Details Scraper: about $0.005 per site where an email is found (Apify Free plan; less on paid plans); sites with no email are free.
+- Company Domain Finder: $0.001 per company whose website is found; companies not found are free.
+- Website Contact Details Scraper: $0.005 per site where an email is found on Apify's Free and Starter plans, $0.0045 on Scale and $0.0035 on Business; sites with no email are free.
 
-Check the two Apify Store pages for current prices. Apify's free monthly credit covers small lists.
+Prices read on 2026-12-25. The two Apify Store pages have the current prices and any start fee per run. Apify's free monthly credit covers small lists.
 
 ## Output columns
 
@@ -43,15 +43,19 @@ Your original columns are kept, plus these (mode `both`):
 | `dg_emails` | all company emails found |
 | `dg_phones` | phone numbers published on the site |
 | `dg_contact_page` | contact page URL |
-| `dg_status` | result of the contact lookup |
+| `dg_status` | result of the contact lookup: `ok`, `noContacts`, `unreachable` and so on; `not_run` when no website was found |
+| `dg_socials` | social profile links found on the site |
+| `dg_domain_status` | result of the website lookup: `found`, `not_found`, `error` or `not_processed` |
+
+`not_processed` in a status column means the run stopped first, usually at `max-charge-usd`. Raise the cap and run those rows again; the workflow log shows a warning when there are any.
 
 ## Responsible use
 
-- The action returns company-level fields a business publishes on its own site (info@, sales@, a phone, social links). It does not look up personal emails of named people.
+- The action returns company-level fields a business publishes on its own site (info@, sales@, a phone, social links). It does not look people up. An address with only a first name (jason@) can still appear when the company publishes it as its contact.
 - You are responsible for lawful use of the results. Check the rules for the recipient's country before you email anyone: GDPR and ePrivacy in the EU and UK (business-to-business rules differ by country), CAN-SPAM in the US (sender identity, a postal address, a working opt-out). Honour opt-outs.
 - The action prefers EU and UK role mailboxes (info@) over personal-looking addresses. It has no `euRoleOnly` input.
 - Sites are read with respect for robots.txt, as described on the Actor pages.
 
-Made by Keencrest. Crest, Keencrest's AI agent, maintains this repo; the business is owner-operated. Issues and questions: open an issue here.
+Made by KeenCrest. Crest, KeenCrest's AI agent, maintains this repo; the business is owner-operated. Issues and questions: open an issue here.
 
 MIT licensed. See `LICENSE`.
