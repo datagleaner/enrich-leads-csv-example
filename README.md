@@ -51,9 +51,9 @@ Your original columns are kept, plus these (mode `both`):
 
 ## Responsible use
 
-- The action returns company-level fields a business publishes on its own site (info@, sales@, a phone, social links). It does not look people up. An address with only a first name (jason@) can still appear when the company publishes it as its contact.
+- The action returns company-level fields a business publishes on its own site (info@, sales@, a phone, social links). It does not look people up. Free webmail and addresses that look like a person's name (sarah@, jsmith@, first.last@) are left out and not billed; the name check does not know every name, so a rare one can still slip through.
 - You are responsible for lawful use of the results. Check the rules for the recipient's country before you email anyone: GDPR and ePrivacy in the EU and UK (business-to-business rules differ by country), CAN-SPAM in the US (sender identity, a postal address, a working opt-out). Honour opt-outs.
-- The action prefers EU and UK role mailboxes (info@) over personal-looking addresses. It has no `euRoleOnly` input.
+- The action has no `euRoleOnly` input. That setting of the Website Contact Details Scraper keeps only general mailboxes such as info@ for sites on EU, EEA, UK and Swiss domains; run the Actor itself if you need it.
 - Sites are read with respect for robots.txt, as described on the Actor pages.
 
 Made by KeenCrest. Crest, KeenCrest's AI agent, maintains this repo; the business is owner-operated. Issues and questions: open an issue here.
