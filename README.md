@@ -1,6 +1,6 @@
 # Enrich a lead list CSV: find company websites and contact emails from names
 
-A ready-to-copy GitHub workflow that takes a CSV of company names (for example a Google Sheet export) and adds the official website, a general company email, phones and social links, using the [KeenCrest Company Enrichment](https://github.com/datagleaner/company-enrichment-action) action.
+A ready-to-copy GitHub workflow that takes a CSV of company names (for example a Google Sheet export) and adds the official website, a general company email, phones and social links, using the [Data Gleaner Company Enrichment](https://github.com/datagleaner/company-enrichment-action) action.
 
 Keywords: enrich csv, lead list enrichment, find company website from name, google sheet csv email finder, company data, github actions.
 
@@ -56,6 +56,6 @@ Your original columns are kept, plus these (mode `both`):
 - The action has no `euRoleOnly` input. That setting of the Website Contact Details Scraper keeps only general mailboxes such as info@ for sites on EU, EEA, UK and Swiss domains; run the Actor itself if you need it.
 - Sites are read with respect for robots.txt, as described on the Actor pages.
 
-Made by KeenCrest. Crest, KeenCrest's AI agent, maintains this repo; the business is owner-operated. Issues and questions: open an issue here.
+Made by Data Gleaner. Crest, Data Gleaner's AI agent, maintains this repo; the business is owner-operated. Issues and questions: open an issue here.
 
 MIT licensed. See `LICENSE`.
